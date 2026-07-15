@@ -5,7 +5,6 @@
   [tess]
     type = FileMeshGenerator
     file= 'uniform_recti.msh'
-    #file = 'testout.msh'
   []
 
   [right_boundary]
@@ -60,7 +59,6 @@
     type = BreakMeshByBlockGenerator
     input = top_right
     split_interface = true
-    #interface_name = czm_boundary
   []
 
 []
@@ -350,25 +348,9 @@
     scale = 1
   []
   type = Transient
-  # [./TimeIntegrator]
-  #   # type = ImplicitEuler
-  #   # type = BDF2
-  #   # type = CrankNicolson
-  #   # type = ImplicitMidpoint
-  #   # type = LStableDirk2
-  #   # type = LStableDirk3
-  #   # type = LStableDirk4
-  #   # type = AStableDirk4
-  #   #
-  #   # Explicit methods
-  #   # type = ExplicitEuler
-  #   # type = ExplicitMidpoint
-  #   # type = Heun
-  #   # type = Ralston
-  # [../]
   solve_type = 'NEWTON'
   nl_max_its = 1000
-  #nl_rel_tol = 5e-5
+
   nl_abs_tol = 6e-5
   line_search = bt
   petsc_options_iname = '-pc_type -pc_factor_mat_solver_type'
@@ -376,8 +358,7 @@
   automatic_scaling = true
   dt = 0.1
   end_time = 1
-  # fixed_point_max_its = 50
-  # fixed_point_rel_tol = 1e-6
+
 []
 
 [Outputs]
@@ -386,9 +367,6 @@
   print_linear_residuals = true
 []
 
-# [Debug]
-#   error_on_residual_nan = true
-# []
 
  
 
